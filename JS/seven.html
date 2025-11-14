@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyTasks – To-Do App</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #c3ecb2, #a7bfe8);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .todo-box {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 25px;
+      width: 340px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-top: 0;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      background-color: #007bff;
+      color: white;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    li {
+      background: #f8f9fa;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .task-text {
+      flex: 1;
+      margin-right: 10px;
+      word-break: break-word;
+    }
+
+    .task-buttons {
+      display: flex;
+      gap: 5px;
+    }
+
+    .edit {
+      background-color: #ffc107;
+      color: #222;
+    }
+
+    .delete {
+      background-color: #e74c3c;
+    }
+
+    .edit:hover {
+      background-color: #e0a800;
+    }
+
+    .delete:hover {
+      background-color: #c0392b;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="todo-box">
+    <h2>📝 MyTasks</h2>
+    <div class="input-area">
+      <input type="text" id="taskInput" placeholder="Enter your task..." />
+      <button id="addBtn">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const input = document.getElementById("taskInput");
+    const addBtn = document.getElementById("addBtn");
+    const list = document.querySelector("#taskList");
+
+    addBtn.addEventListener("click", () => {
+      const text = input.value.trim();
+      if (!text) return alert("Please write something!");
+      addTask(text);
+      input.value = "";
+    });
+
+    input.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") addBtn.click();
+    });
+
+    function addTask(taskText) {
+      const li = document.createElement("li");
+      const span = document.createElement("span");
+      span.textContent = taskText;
+      span.className = "task-text";
+
+      const btnDiv = document.createElement("div");
+      btnDiv.className = "task-buttons";
+
+      const editBtn = document.createElement("button");
+      editBtn.textContent = "✏️";
+      editBtn.className = "edit";
+      editBtn.onclick = () => editTask(span);
+
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "🗑️";
+      delBtn.className = "delete";
+      delBtn.onclick = () => li.remove();
+
+      btnDiv.appendChild(editBtn);
+      btnDiv.appendChild(delBtn);
+
+      li.appendChild(span);
+      li.appendChild(btnDiv);
+      list.appendChild(li);
+    }
+
+    function editTask(span) {
+      const newTask = prompt("Edit your task:", span.textContent);
+      if (newTask && newTask.trim() !== "") {
+        span.textContent = newTask.trim();
+      }
+    }
+  </script>
+</body>
+</html>

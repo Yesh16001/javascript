@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palindrome Checker</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+      width: 400px;
+      text-align: center;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .container:hover {
+      transform: scale(1.03);
+    }
+
+    h2 {
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .input-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      border-color: #6c63ff;
+    }
+
+    button {
+      background-color: #6c63ff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #5848d6;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 16px;
+      font-weight: bold;
+      background: #f0f0f0;
+      padding: 10px;
+      border-radius: 8px;
+      color: #333;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>🔢 Palindrome Checker</h2>
+    <p>Enter a number to check if it's a palindrome:</p>
+
+    <div class="input-row">
+      <input type="number" id="num" placeholder="Enter number">
+      <button onclick="checkPalindrome()">Check</button>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function reverseNumber(number) {
+      let reversed = 0;
+      let temp = number;
+      while (temp > 0) {
+        let digit = temp % 10;
+        reversed = reversed * 10 + digit;
+        temp = Math.floor(temp / 10);
+      }
+      return reversed;
+    }
+
+    const isPalindrome = function(num) {
+      let reversed = reverseNumber(num);
+      return num === reversed;
+    };
+
+    const showResult = (original, reversed, message) => {
+      document.getElementById("result").innerHTML = `
+        Original Number: <b>${original}</b><br>
+        Reversed Number: <b>${reversed}</b><br>
+        Result: <b style="color:${message.includes('NOT') ? 'red' : 'green'}">${message}</b>
+      `;
+    };
+
+    function checkPalindrome() {
+      let num = parseInt(document.getElementById("num").value);
+      if (isNaN(num)) {
+        document.getElementById("result").innerHTML = "Please enter a valid number!";
+        return;
+      }
+
+      let reversedNum = reverseNumber(num);
+      let message = isPalindrome(num) ? "It is a Palindrome " : "It is NOT a Palindrome ❌";
+
+      showResult(num, reversedNum, message);
+    }
+
+    // Closure example
+    function outerFunction() {
+      let text = "Closure Example Working!";
+      function innerFunction() {
+        console.log(text);
+      }
+      innerFunction();
+    }
+    outerFunction();
+  </script>
+
+</body>
+</html>

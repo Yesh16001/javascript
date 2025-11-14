@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResolveIt - Smart Complaint Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1> ResolveIt – Smart Complaint Portal</h1>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="container fade-in">
+    <h2>Register Your Complaint</h2>
+    <p class="intro-text">
+      Facing a problem? Let us know! Fill out the form below and our team will take care of it as soon as possible.
+    </p>
+
+    <form id="complaintForm">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="category">Complaint Category:</label>
+      <select id="category" required>
+        <option value="">Select Category</option>
+        <option>Service Issue</option>
+        <option>Billing Problem</option>
+        <option>Technical Issue</option>
+        <option>Other</option>
+      </select>
+
+      <label for="message">Complaint Details:</label>
+      <textarea id="message" rows="5" placeholder="Describe your issue..." required></textarea>
+
+      <button type="submit" class="glow-btn">📩 Submit Complaint</button>
+    </form>
+  </section>
+
+  <section class="container fade-in" id="complaintsSection">
+    <h2>Previous Complaints</h2>
+    <div id="complaintsList" class="complaint-list">
+      <p style="text-align:center; color:#666;">No complaints submitted yet.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 ResolveIt | Smart Complaint Portal</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

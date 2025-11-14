@@ -1,0 +1,7 @@
+[
+  { "roll": 101, "name": "Yesh Raheja", "class": "CS-A", "marks": 89 },
+  { "roll": 102, "name": "Ananya Sharma", "class": "CS-A", "marks": 94 },
+  { "roll": 103, "name": "Rohit Mehta", "class": "CS-B", "marks": 76 },
+  { "roll": 104, "name": "Kavya Patel", "class": "CS-B", "marks": 88 },
+  { "roll": 105, "name": "Aarav Gupta", "class": "CS-C", "marks": 91 }
+]

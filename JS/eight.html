@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym Admission Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: white;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      padding: 30px 35px;
+      border-radius: 20px;
+      width: 400px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+      transition: transform 0.4s ease;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #00ffcc;
+      letter-spacing: 1px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: none;
+      border-radius: 6px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      transition: all 0.3s ease;
+      appearance: none;
+    }
+
+    input:focus, select:focus {
+      background: rgba(255, 255, 255, 0.25);
+      border: 2px solid #00ffcc;
+    }
+
+
+    select option {
+      background: #243b55; 
+      color: white;
+    }
+
+    .error {
+      color: #ff6666;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    button {
+      width: 100%;
+      background: #00ffcc;
+      border: none;
+      padding: 12px;
+      color: black;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 6px;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+      transform: scale(1);
+    }
+
+    button:hover {
+      background: #1de9b6;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #00ffcc;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .success {
+      text-align: center;
+      color: #00ffcc;
+      font-weight: bold;
+      margin-top: 15px;
+      animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    select {
+      background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='14' viewBox='0 0 24 24' width='14' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="formContainer">
+    <h2>🏋️‍♂️ Gym Admission Form</h2>
+    <form id="gymForm" onsubmit="return validateForm(event)">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" onblur="validateName()" placeholder="Enter your full name" />
+      <span id="nameError" class="error"></span>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" onblur="validateEmail()" placeholder="Enter your email address" />
+      <span id="emailError" class="error"></span>
+
+      <label for="age">Age:</label>
+      <input type="number" id="age" name="age" onchange="validateAge()" placeholder="Enter your age" />
+      <span id="ageError" class="error"></span>
+
+      <label for="gender">Gender:</label>
+      <select id="gender" name="gender" onchange="validateGender()">
+        <option value="">-- Select Gender --</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+      <span id="genderError" class="error"></span>
+
+      <label for="plan">Membership Plan:</label>
+      <select id="plan" name="plan" onchange="validatePlan()">
+        <option value="">-- Select Plan --</option>
+        <option>Monthly</option>
+        <option>Quarterly</option>
+        <option>Yearly</option>
+      </select>
+      <span id="planError" class="error"></span>
+
+      <button type="submit">Submit</button>
+      <p id="successMsg" class="success"></p>
+    </form>
+  </div>
+
+  <script>
+    function validateName() {
+      const name = document.getElementById("name").value.trim();
+      const nameError = document.getElementById("nameError");
+      if (name === "") {
+        nameError.textContent = "⚠️ Name is required!";
+        return false;
+      } else if (!/^[A-Za-z ]+$/.test(name)) {
+        nameError.textContent = "⚠️ Only alphabets allowed!";
+        return false;
+      } else {
+        nameError.textContent = "";
+        return true;
+      }
+    }
+
+    function validateEmail() {
+      const email = document.getElementById("email").value.trim();
+      const emailError = document.getElementById("emailError");
+      const regex = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (email === "") {
+        emailError.textContent = "⚠️ Email is required!";
+        return false;
+      } else if (!regex.test(email)) {
+        emailError.textContent = "⚠️ Invalid email format!";
+        return false;
+      } else {
+        emailError.textContent = "";
+        return true;
+      }
+    }
+
+    function validateAge() {
+      const age = document.getElementById("age").value;
+      const ageError = document.getElementById("ageError");
+      if (age === "") {
+        ageError.textContent = "⚠️ Age is required!";
+        return false;
+      } else if (age < 16 || age > 70) {
+        ageError.textContent = "⚠️ Age must be between 16 and 70!";
+        return false;
+      } else {
+        ageError.textContent = "";
+        return true;
+      }
+    }
+
+    function validateGender() {
+      const gender = document.getElementById("gender").value;
+      const genderError = document.getElementById("genderError");
+      if (gender === "") {
+        genderError.textContent = "⚠️ Please select gender!";
+        return false;
+      } else {
+        genderError.textContent = "";
+        return true;
+      }
+    }
+
+    function validatePlan() {
+      const plan = document.getElementById("plan").value;
+      const planError = document.getElementById("planError");
+      if (plan === "") {
+        planError.textContent = "⚠️ Select a plan!";
+        return false;
+      } else {
+        planError.textContent = "";
+        return true;
+      }
+    }
+
+    function validateForm(event) {
+      event.preventDefault();
+      const valid =
+        validateName() & validateEmail() & validateAge() & validateGender() & validatePlan();
+
+      const successMsg = document.getElementById("successMsg");
+      const formContainer = document.getElementById("formContainer");
+
+      if (valid) {
+        successMsg.textContent = "✅ Registration Successful! Welcome to the Gym 💪";
+        formContainer.style.transform = "scale(1.05)";
+        setTimeout(() => {
+          formContainer.style.transform = "scale(1)";
+        }, 400);
+        document.getElementById("gymForm").reset();
+      } else {
+        successMsg.textContent = "";
+      }
+    }
+  </script>
+</body>
+</html>

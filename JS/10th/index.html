@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Records - JSON Fetch Demo</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #dbeafe, #f9fafb);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      padding: 25px;
+      width: 90%;
+      max-width: 700px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-top: 0;
+    }
+
+    button {
+      display: block;
+      margin: 15px auto;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #169948;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    } 
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+
+    th {
+      background: #461845;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background: #f1f5f9;
+    }
+
+    .loading {
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🎓 Student Record Viewer</h2>
+    <button id="loadBtn">Load Data from JSON</button>
+    <div id="loading" class="loading"></div>
+    <table id="studentTable">
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Name</th>
+          <th>Class</th>
+          <th>Marks</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <!-- Data will appear here -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const loadBtn = document.getElementById("loadBtn");
+    const tableBody = document.getElementById("tableBody");
+    const loading = document.getElementById("loading");
+
+    // Function to fetch and display JSON data
+    async function loadData() {
+      loading.textContent = "Loading data from students.json...";
+      tableBody.innerHTML = "";
+
+      try {
+        const response = await fetch("students.json"); // Fetch local JSON
+        const data = await response.json(); // Parse JSON
+        displayData(data);
+        loading.textContent = "";
+      } catch (error) {
+        loading.textContent = "❌ Error loading JSON file!";
+        console.error(error);
+      }
+    }
+
+    // Function to create and append rows dynamically
+    function displayData(students) {
+      students.forEach(student => {
+        const row = document.createElement("tr");
+
+        const td1 = document.createElement("td");
+        td1.textContent = student.roll;
+
+        const td2 = document.createElement("td");
+        td2.textContent = student.name;
+
+        const td3 = document.createElement("td");
+        td3.textContent = student.class;
+
+        const td4 = document.createElement("td");
+        td4.textContent = student.marks;
+
+        row.appendChild(td1);
+        row.appendChild(td2);
+        row.appendChild(td3);
+        row.appendChild(td4);
+
+        tableBody.appendChild(row);
+      });
+    }
+
+    loadBtn.addEventListener("click", loadData);
+  </script>
+</body>
+</html>

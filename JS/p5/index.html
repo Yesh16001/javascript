@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Max and Min in Array</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Find Max and Min in an Array</h1>
+
+      <div class="input-group">
+        <label for="numberInput">Enter numbers (comma-separated):</label>
+        <input
+          type="text"
+          id="numberInput"
+        />
+      </div>
+
+      <button onclick="findMinMax()">Find Min and Max</button>
+
+      <div id="results">
+        <p>Array: <span id="arrayDisplay"></span></p>
+        <p>Maximum Value: <span id="maxDisplay"></span></p>
+        <p>Minimum Value: <span id="minDisplay"></span></p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

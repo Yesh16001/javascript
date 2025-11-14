@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Scheduler with Countdown Timer</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #cfd9df, #e2ebf0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 25px 35px;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      width: 380px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    #current-time {
+      font-size: 1.2rem;
+      color: #007bff;
+      margin-bottom: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 15px;
+    }
+
+    th, td {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: #221d2c;
+      color: white;
+    }
+
+    tr.active {
+      background: #e8f4ff;
+      font-weight: 600;
+    }
+
+    #countdown {
+      font-weight: 600;
+      color: #e67e22;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📚 Class Scheduler</h1>
+    <div id="current-time"></div>
+
+    <table id="schedule">
+      <tr>
+        <th>Period</th>
+        <th>Time</th>
+        <th>Subject</th>
+      </tr>
+      <tr><td>1</td><td>09:00 - 09:50</td><td>Mathematics</td></tr>
+      <tr><td>2</td><td>09:50 - 10:40</td><td>Computer Science</td></tr>
+      <tr><td>3</td><td>10:40 - 11:30</td><td>Physics</td></tr>
+      <tr><td>4</td><td>11:30 - 12:20</td><td>Break</td></tr>
+      <tr><td>5</td><td>12:20 - 01:10</td><td>English</td></tr>
+      <tr><td>6</td><td>01:10 - 02:00</td><td>Chemistry</td></tr>
+    </table>
+
+    <div id="countdown">⏳ Next class starts in: --:--</div>
+  </div>
+
+  <script>
+    const schedule = [
+      { start: "09:00", end: "09:50", subject: "Mathematics" },
+      { start: "09:50", end: "10:40", subject: "Computer Science" },
+      { start: "10:40", end: "11:30", subject: "Physics" },
+      { start: "11:30", end: "12:20", subject: "Break" },
+      { start: "12:20", end: "13:10", subject: "English" },
+      { start: "13:10", end: "14:00", subject: "Chemistry" },
+    ];
+
+    const currentTimeEl = document.getElementById("current-time");
+    const countdownEl = document.getElementById("countdown");
+    const rows = document.querySelectorAll("#schedule tr");
+
+    function getTimeToday(timeStr) {
+      const [h, m] = timeStr.split(":").map(Number);
+      const now = new Date();
+      now.setHours(h, m, 0, 0);
+      return now;
+    }
+
+    function updateSchedule() {
+      const now = new Date();
+      currentTimeEl.textContent = "Current Time: " + now.toLocaleTimeString();
+      let activeIndex = -1;
+
+      schedule.forEach((slot, i) => {
+        const start = getTimeToday(slot.start);
+        const end = getTimeToday(slot.end);
+        if (now >= start && now < end) {
+          activeIndex = i;
+        }
+      });
+
+      rows.forEach((row, i) => {
+        if (i === activeIndex + 1) row.classList.add("active");
+        else row.classList.remove("active");
+      });
+
+      updateCountdown(activeIndex);
+    }
+
+    function updateCountdown(activeIndex) {
+      let nextStart = null;
+      if (activeIndex >= 0 && activeIndex < schedule.length - 1) {
+        nextStart = getTimeToday(schedule[activeIndex + 1].start);
+      } else if (activeIndex === -1) {
+        nextStart = getTimeToday(schedule[0].start);
+      }
+
+      if (nextStart) {
+        const now = new Date();
+        let diff = Math.floor((nextStart - now) / 1000);
+        if (diff < 0) diff = 0;
+        const mins = Math.floor(diff / 60);
+        const secs = diff % 60;
+        countdownEl.textContent = `⏳ Next class starts in: ${mins
+          .toString()
+          .padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
+      }
+
+      if (diff === 0 && activeIndex < schedule.length - 1) {
+        setTimeout(() => {
+          alert(`🔔 ${schedule[activeIndex + 1].subject} class is starting now!`);
+        }, 1000);
+      }
+    }
+
+    setInterval(updateSchedule, 1000);
+    updateSchedule();
+  </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone Store</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #1c1c1e;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      padding: 40px;
+      justify-items: center;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 320px;
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 10px 0 5px;
+      color: #333;
+    }
+
+    .price {
+      color: #0071e3;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    input[type="number"] {
+      width: 60px;
+      padding: 5px;
+      text-align: center;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-right: 5px;
+    }
+
+    button {
+      background-color: #0071e3;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #005bb5;
+    }
+
+    .bill-section {
+      background: white;
+      padding: 20px;
+      text-align: center;
+      margin: 30px auto;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .bill-section h2 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .bill-section button {
+      margin: 5px;
+    }
+
+    #total {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #0071e3;
+    }
+  </style>
+</head>
+<body>
+
+  <header>📱 iPhone Online Store</header>
+
+  <div class="container">
+    <!-- Row 1 -->
+    <div class="card">
+      <img src="16.webp" alt="iPhone 16 Pro">
+      <h3>iPhone 16 Pro</h3>
+      <p class="price">₹1,29,900</p>
+      <input type="number" min="1" value="1" id="qty1">
+      <button onclick="addToCart(129900, 'qty1')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="16pro.jpg" alt="iPhone 16 Pro Max">
+      <h3>iPhone 16 Pro Max</h3>
+      <p class="price">₹1,49,900</p>
+      <input type="number" min="1" value="1" id="qty2">
+      <button onclick="addToCart(149900, 'qty2')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="17.jpg" alt="iPhone 17 Pro Max">
+      <h3>iPhone 17 Pro Max</h3>
+      <p class="price">₹1,59,900</p>
+      <input type="number" min="1" value="1" id="qty3">
+      <button onclick="addToCart(159900, 'qty3')">Add to Cart</button>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="card">
+      <img src="17pro.jpg" alt="iPhone 17 Pro">
+      <h3>iPhone 17 Pro</h3>
+      <p class="price">₹1,39,900</p>
+      <input type="number" min="1" value="1" id="qty4">
+      <button onclick="addToCart(139900, 'qty4')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="16n.jpg" alt="iPhone 15">
+      <h3>iPhone 16</h3>
+      <p class="price">₹89,900</p>
+      <input type="number" min="1" value="1" id="qty5">
+      <button onclick="addToCart(89900, 'qty5')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="16plus.jpg" alt="iPhone 15 Plus">
+      <h3>iPhone 16 Plus</h3>
+      <p class="price">₹99,900</p>
+      <input type="number" min="1" value="1" id="qty6">
+      <button onclick="addToCart(99900, 'qty6')">Add to Cart</button>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="card">
+      <img src="15.jpg" alt="iPhone 14 Pro">
+      <h3>iPhone 15</h3>
+      <p class="price">₹1,09,900</p>
+      <input type="number" min="1" value="1" id="qty7">
+      <button onclick="addToCart(109900, 'qty7')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="14 pro.jpg" alt="iPhone 14">
+      <h3>iPhone 14 pro</h3>
+      <p class="price">₹79,900</p>
+      <input type="number" min="1" value="1" id="qty8">
+      <button onclick="addToCart(79900, 'qty8')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="14.jpg" alt="iPhone 13">
+      <h3>iPhone 14</h3>
+      <p class="price">₹69,900</p>
+      <input type="number" min="1" value="1" id="qty9">
+      <button onclick="addToCart(69900, 'qty9')">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="bill-section">
+    <h2>Your Cart</h2>
+    <p id="total">Total: ₹0</p>
+    <button onclick="calculateBill()">Calculate Bill</button>
+    <button style="background-color: #ff3b30;" onclick="emptyCart()">Empty Cart</button>
+  </div>
+
+  <script>
+    let cartTotal = 0;
+
+    function addToCart(price, qtyId) {
+      const qty = parseInt(document.getElementById(qtyId).value);
+      cartTotal += price * qty;
+      alert("Item added to cart!");
+    }
+
+    function calculateBill() {
+      document.getElementById("total").innerText = "Total: ₹" + cartTotal.toLocaleString();
+    }
+
+    function emptyCart() {
+      cartTotal = 0;
+      document.getElementById("total").innerText = "Total: ₹0";
+      alert("Cart emptied!");
+    }
+  </script>
+
+</body>
+</html>
